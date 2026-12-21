@@ -1,6 +1,6 @@
 // Gemmer hele spillet på telefonen, så det virker uden internet.
 // Skift versionsnummeret, når du uploader en ny udgave af spillet.
-const VERSION = 'pakkespil-v1';
+const VERSION = 'pakkespil-v3';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'vendor/three.min.js', 'vendor/cannon.min.js',
