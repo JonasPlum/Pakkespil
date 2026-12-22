@@ -51,9 +51,12 @@ html,body{margin:0;position:fixed;inset:0;overflow:hidden;overscroll-behavior:no
 #quit{min-height:48px;padding:0 18px;border-radius:14px;border:2px solid var(--gold);background:rgba(0,0,0,.3);color:#fff;font:900 16px 'Nunito',sans-serif;cursor:pointer;white-space:nowrap}
 
 #six{position:fixed;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 16px;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(14,2,6,.7) 0%,rgba(14,2,6,.38) 50%,rgba(14,2,6,0) 80%)}
-#six h2{margin:0;font:700 clamp(36px,12.5vw,84px)/1.02 'Mountains of Christmas','Nunito',cursive;text-transform:uppercase;color:var(--gold);letter-spacing:.01em;
+#six h2{margin:0;font:700 clamp(32px,10.6vw,76px)/1.02 'Mountains of Christmas','Nunito',cursive;text-transform:uppercase;color:var(--gold);letter-spacing:.01em;
   text-shadow:0 3px 0 #8a4b00,0 6px 0 #5a2a00,0 0 26px rgba(255,210,90,.85),0 8px 30px #000;animation:slam .6s cubic-bezier(.2,1.4,.4,1) both}
 #six p{margin:14px 0 0;font:900 clamp(20px,6.2vw,36px)/1.1 'Nunito',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#fff;text-shadow:0 2px 0 #7a0e22,0 4px 18px #000;animation:slam .6s .18s cubic-bezier(.2,1.4,.4,1) both}
+#six .bignum,#six .six6{font-family:'Nunito',sans-serif;font-weight:900;text-transform:none}
+#six .bignum{font-size:1.25em;line-height:.9;display:inline-block;color:#fff;text-shadow:0 3px 0 #b8860b,0 6px 0 #7a4a00,0 0 26px rgba(255,210,90,.9),0 8px 30px #000;margin:0 .04em}
+#six .bignum2{font:900 1.9em/.9 'Nunito',sans-serif;display:inline-block;vertical-align:-.08em;color:var(--gold);text-shadow:0 3px 0 #8a4b00,0 0 22px rgba(255,210,90,.85),0 6px 20px #000;margin:0 .12em}
 #six button{pointer-events:auto;margin-top:34px;padding:17px 26px;border-radius:20px;border:2px solid var(--gold2);background:linear-gradient(#ee2745,#b50d28);color:#fff;font:900 clamp(18px,5vw,24px) 'Nunito',sans-serif;box-shadow:0 6px 0 #6d0618,0 12px 28px rgba(0,0,0,.6);cursor:pointer;opacity:0;transition:opacity .4s}
 #six.in button{opacity:1;transition-delay:.8s}
 #six button:disabled{pointer-events:none}
@@ -719,8 +722,8 @@ function evaluate(){
 }
 function showSix(n){
   n=n||1;const W=['','en','to','tre'];
-  $('sixTitle').innerHTML=n===1?"Hurra,<br>du slog en 6'er!":"Hurra,<br>du slog "+W[n]+" 6'ere!";
-  $('sixSub').textContent=n===1?'Du må tage en pakke!':'Du må tage '+W[n]+' pakker!';
+  $('sixTitle').innerHTML=n===1?"Hurra,<br>du slog en <span class=\"six6\">6</span>'er!":"Hurra,<br>du slog <span class=\"bignum\">"+n+"</span> <span class=\"six6\">6</span>'ere!";
+  $('sixSub').innerHTML=n===1?'Du må tage en pakke!':'Du må tage <span class="bignum2">'+n+'</span> pakker!';
   awaitNext=true;$('hint').style.display='none';const el=$('six'),btn=$('next');
   el.classList.remove('hidden','in');btn.disabled=true;void el.offsetWidth;el.classList.add('in');
   $('six').querySelectorAll('h2,p').forEach(n=>{n.style.animation='none';void n.offsetWidth;n.style.animation='';});
